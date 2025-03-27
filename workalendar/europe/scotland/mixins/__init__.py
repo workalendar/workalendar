@@ -88,7 +88,6 @@ __all__ = [
     'SpringHolidayFirstMondayJune',
     'VictoriaDayFourthMondayMay',
     'VictoriaDayLastMondayMay',
-    'VictoriaDayTuesdayAfterFirstMondayMay',
     'VictoriaDayFirstMondayJune',
     'FairHolidayLastMondayJune',
     'FairHolidayFirstMondayJuly',
