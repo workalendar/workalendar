@@ -106,7 +106,6 @@ __all__ = (
     'Slovakia',
     'Slovenia',
     'Sweden',
-    'Switzerland',
     'Ukraine',
     'UnitedKingdom',
     'UnitedKingdomNorthernIreland',
