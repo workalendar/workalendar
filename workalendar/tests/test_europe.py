@@ -950,6 +950,26 @@ class IrelandTest(GenericCalendarTest):
         self.assertIn(date(2015, 12, 26), holidays)  # St. Stephen's day Sat
         self.assertIn(date(2015, 12, 28), holidays)  # St. Stephen's day shift
 
+    def test_st_brigids_day(self):
+        # No St Brigid's Day before 2023
+        for year in range(2010, 2023):
+            holidays = self.cal.holidays_set(year)
+            self.assertTrue(all(d.month != 2 for d in holidays))
+        # Falls on first Monday in February
+        monday_years_days = (
+            (2023, 6), (2024, 5), (2025, 3), (2026, 2),
+            (2027, 1), (2028, 7), (2029, 5), (2031, 3),
+            (2032, 2), (2033, 7), (2034, 6), (2035, 4)
+        )
+        for year, day in monday_years_days:
+            holidays = self.cal.holidays_set(year)
+            self.assertIn(date(year, 2, day), holidays)
+        # Except if 1st of Feb is Friday, then it falls on that
+        holidays_2030 = self.cal.holidays_set(2030)
+        self.assertIn(date(2030, 2, 1), holidays_2030)
+        holidays_2036 = self.cal.holidays_set(2036)
+        self.assertIn(date(2036, 2, 1), holidays_2036)
+
     def test_whit_mon(self):
         holidays_1972 = self.cal.holidays_set(1972)
         holidays_1973 = self.cal.holidays_set(1973)
