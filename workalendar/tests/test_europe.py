@@ -888,6 +888,22 @@ class PolandTest(GenericCalendarTest):
         self.assertIn(date(2013, 12, 25), holidays)  # Christmas Day
         self.assertIn(date(2013, 12, 26), holidays)  # Boxing Day
 
+    def test_christmas_eve_from_2025(self):
+        self.assertTrue(self.cal.is_working_day(date(2024, 12, 24)))
+        self.assertEqual(
+            self.cal.add_working_days(date(2025, 12, 23), 1),
+            date(2025, 12, 29),
+        )
+        self.assertEqual(
+            self.cal.get_holiday_label(date(2026, 12, 24)), 'Christmas Eve'
+        )
+
+    def test_christmas_eve_already_enabled(self):
+        self.cal.include_christmas_eve = True
+        for year in (2024, 2025):
+            holiday = (date(year, 12, 24), 'Christmas Eve')
+            self.assertEqual(self.cal.holidays(year).count(holiday), 1)
+
     def test_shift_2016(self):
         # Poland does not roll christmas and boxing day
         holidays = self.cal.holidays_set(2016)
