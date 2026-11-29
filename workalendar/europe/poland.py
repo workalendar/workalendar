@@ -1,3 +1,5 @@
+from datetime import date
+
 from ..core import WesternCalendar
 from ..registry_tools import iso_register
 
@@ -23,3 +25,9 @@ class Poland(WesternCalendar):
     include_assumption = True
     include_all_saints = True
     include_boxing_day = True
+
+    def get_fixed_holidays(self, year):
+        days = super().get_fixed_holidays(year)
+        if year >= 2025 and not self.include_christmas_eve:
+            days.append((date(year, 12, 24), "Christmas Eve"))
+        return days

@@ -2,6 +2,7 @@
 
 ## master (unreleased)
 
+- Added Christmas Eve to the Polish calendar from 2025 (#781).
 - Coronation of His Majesty King Charles III Bank holiday in 2023 to the UK calendar.
 
 ## v17.0.0 (2023-01-01)
