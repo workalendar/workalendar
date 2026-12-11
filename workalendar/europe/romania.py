@@ -31,6 +31,16 @@ class Romania(OrthodoxCalendar):
     # No Orthodox Christmas
     include_orthodox_christmas = False
 
+    def get_fixed_holidays(self, year):
+        days = super().get_fixed_holidays(year)
+        # Law no. 52/2023 amended the Labour Code after January 2023.
+        if year >= 2024:
+            days.extend([
+                (date(year, 1, 6), "Epiphany"),
+                (date(year, 1, 7), "St. John the Baptist's Day"),
+            ])
+        return days
+
     def get_childrens_day(self, year):
         """returns a possibly empty list of (date, holiday_name) tuples"""
         days = []
