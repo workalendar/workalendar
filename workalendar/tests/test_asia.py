@@ -508,8 +508,24 @@ class MalaysiaTest(GenericCalendarTest):
         self.assertEqual(holidays[deepavali], "Deepavali")
 
     def test_msia_thaipusam(self):
-        # we only have them for years 2010-2024
-        self.assertEqual(set(self.cal.MSIA_THAIPUSAM), set(range(2010, 2025)))
+        # we only have them for years 2010-2027
+        self.assertEqual(set(self.cal.MSIA_THAIPUSAM), set(range(2010, 2028)))
+
+    def test_festival_dates_2025(self):
+        holidays = self.cal.holidays(2025)
+        self.assertIn((date(2025, 2, 11), "Thaipusam"), holidays)
+        self.assertIn((date(2025, 10, 20), "Deepavali"), holidays)
+
+    def test_festival_dates_2026(self):
+        holidays = self.cal.holidays(2026)
+        self.assertIn((date(2026, 2, 1), "Thaipusam"), holidays)
+        self.assertIn((date(2026, 2, 1), "Federal Territory Day"), holidays)
+        self.assertIn((date(2026, 11, 8), "Deepavali"), holidays)
+
+    def test_festival_dates_2027(self):
+        holidays = self.cal.holidays(2027)
+        self.assertIn((date(2027, 1, 22), "Thaipusam"), holidays)
+        self.assertIn((date(2027, 10, 28), "Deepavali"), holidays)
 
     def test_missing_deepavali(self):
         save_2020 = self.cal.MSIA_DEEPAVALI[2020]

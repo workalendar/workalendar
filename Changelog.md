@@ -4,6 +4,8 @@
 
 - Coronation of His Majesty King Charles III Bank holiday in 2023 to the UK calendar.
 
+- Update Malaysia’s Deepavali and Thaipusam dates for 2025–2027.
+
 ## v17.0.0 (2023-01-01)
 
 ### New calendars
