@@ -1587,6 +1587,21 @@ class RomaniaTest(GenericCalendarTest):
         self.assertIn(date(2019, 12, 25), holidays)  # Crăciunul Christmas
         self.assertIn(date(2019, 12, 26), holidays)  # Crăciunul Christmas
 
+    def test_january_holidays_started_in_2024(self):
+        holidays_2023 = self.cal.holidays_set(2023)
+        self.assertNotIn(date(2023, 1, 6), holidays_2023)
+        self.assertNotIn(date(2023, 1, 7), holidays_2023)
+
+        holidays_2024 = self.cal.holidays(2024)
+        self.assertIn((date(2024, 1, 6), "Epiphany"), holidays_2024)
+        self.assertIn(
+            (date(2024, 1, 7), "St. John the Baptist's Day"), holidays_2024
+        )
+
+    def test_january_holidays_are_nonworking_on_weekdays(self):
+        self.assertFalse(self.cal.is_working_day(date(2025, 1, 6)))
+        self.assertFalse(self.cal.is_working_day(date(2025, 1, 7)))
+
     def test_liberation_day(self):
         # Liberation day only happened between 1949 and 1990 (incl.)
         liberation_day_1989 = date(1989, 8, 23)
