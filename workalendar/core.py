@@ -856,7 +856,7 @@ class CoreCalendar:
         start = cleaned_date(start)
         end = cleaned_date(end)
 
-        if start == end:
+        if start == end and not include_start:
             return 0
 
         if start > end:

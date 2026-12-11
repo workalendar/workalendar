@@ -434,6 +434,32 @@ class WorkingDaysDeltatest(TestCase):
             cal = MockChristianCalendar()
             self.assertEqual(cal.get_working_days_delta(day, day), 0)
 
+    def test_same_day_includes_working_start(self):
+        cal = NoHolidayCalendar()
+        weekday = date(2018, 12, 21)
+        weekend = date(2018, 12, 23)
+        self.assertEqual(
+            cal.get_working_days_delta(weekday, weekday, include_start=True),
+            1,
+        )
+        self.assertEqual(
+            cal.get_working_days_delta(weekend, weekend, include_start=True),
+            0,
+        )
+        self.assertEqual(
+            cal.get_working_days_delta(
+                weekday, weekday, include_start=True, extra_holidays=[weekday]
+            ),
+            0,
+        )
+        self.assertEqual(
+            cal.get_working_days_delta(
+                weekend, weekend, include_start=True,
+                extra_working_days=[weekend],
+            ),
+            1,
+        )
+
     def test_no_holidays_simple(self):
         cal = NoHolidayCalendar()
         day1 = date(2018, 12, 21)

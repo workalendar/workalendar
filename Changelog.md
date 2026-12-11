@@ -2,6 +2,8 @@
 
 ## master (unreleased)
 
+- Honor `include_start` for single-day ranges in `get_working_days_delta` (#745).
+
 - Coronation of His Majesty King Charles III Bank holiday in 2023 to the UK calendar.
 
 ## v17.0.0 (2023-01-01)
