@@ -3,6 +3,7 @@
 ## master (unreleased)
 
 - Coronation of His Majesty King Charles III Bank holiday in 2023 to the UK calendar.
+- Added St Brigid's Day to the Ireland calendar from 2023: the first Monday of February, or Friday 1 February when 1 February is a Friday (#765, #763).
 
 ## v17.0.0 (2023-01-01)
 

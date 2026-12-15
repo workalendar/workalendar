@@ -976,6 +976,31 @@ class IrelandTest(GenericCalendarTest):
         self.assertIn(date(1977, 10, 31), holidays_1977)     # October Hol
         self.assertIn(date(1978, 10, 30), holidays_1978)
 
+    def test_st_brigid_day_not_before_2023(self):
+        holidays_2019 = self.cal.holidays_set(2019)
+        holidays_2022 = self.cal.holidays_set(2022)
+        # 1 Feb 2019 is a Friday, but the holiday did not exist yet
+        self.assertNotIn(date(2019, 2, 1), holidays_2019)
+        self.assertNotIn(date(2022, 2, 7), holidays_2022)
+
+    def test_st_brigid_day_first_monday(self):
+        self.assertIn(date(2023, 2, 6), self.cal.holidays_set(2023))
+        self.assertIn(date(2024, 2, 5), self.cal.holidays_set(2024))
+        self.assertIn(date(2025, 2, 3), self.cal.holidays_set(2025))
+        self.assertIn(date(2026, 2, 2), self.cal.holidays_set(2026))
+        # 1 Feb is a Monday
+        self.assertIn(date(2027, 2, 1), self.cal.holidays_set(2027))
+
+    def test_st_brigid_day_friday(self):
+        holidays = self.cal.holidays_set(2030)
+        self.assertIn(date(2030, 2, 1), holidays)      # Fri 1 Feb
+        self.assertNotIn(date(2030, 2, 4), holidays)   # not the Monday
+
+    def test_st_patrick_substitute_2024(self):
+        holidays = self.cal.holidays_set(2024)
+        self.assertIn(date(2024, 3, 17), holidays)   # Sun St Patrick
+        self.assertIn(date(2024, 3, 18), holidays)   # Mon substitute
+
 
 class ItalyTest(GenericCalendarTest):
     cal_class = Italy
