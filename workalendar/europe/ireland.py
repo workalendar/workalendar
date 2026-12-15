@@ -1,5 +1,5 @@
 from datetime import date, timedelta
-from ..core import WesternCalendar, MON
+from ..core import WesternCalendar, MON, FRI
 from ..registry_tools import iso_register
 
 
@@ -27,6 +27,15 @@ class Ireland(WesternCalendar):
     def get_variable_days(self, year):
         self.include_whit_monday = (year <= 1973)
         days = super().get_variable_days(year)
+
+        # St Brigid's Day (since 2023)
+        if year >= 2023:
+            first_feb = date(year, 2, 1)
+            if first_feb.weekday() == FRI:
+                st_brigid = first_feb
+            else:
+                st_brigid = Ireland.get_nth_weekday_in_month(year, 2, MON)
+            days.append((st_brigid, "St Brigid's Day"))
 
         # St Patrick's day
         st_patrick = date(year, 3, 17)
