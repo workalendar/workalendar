@@ -314,7 +314,7 @@ class ChineseNewYearMixin(LunarMixin):
         """
         days = []
 
-        lunar_first_day = ChineseNewYearMixin.lunar(year, 1, 1)
+        lunar_first_day = self.lunar(year, 1, 1)
         # Chinese new year's eve
         if self.include_chinese_new_year_eve:
             days.append((

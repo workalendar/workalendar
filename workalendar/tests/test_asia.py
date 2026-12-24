@@ -1,5 +1,5 @@
 from unittest.mock import patch
-from datetime import date
+from datetime import date, timedelta
 import time
 from . import GenericCalendarTest
 
@@ -650,6 +650,38 @@ class SouthKoreaTest(GenericCalendarTest):
         self.assertIn(date(2013, 9, 18), holidays)
         self.assertIn(date(2013, 9, 19), holidays)
         self.assertIn(date(2013, 9, 20), holidays)
+
+    def test_seollal_korean_lunar_calendar(self):
+        # Chinese New Year was / is on the day before in these years.
+        for seollal in (
+                date(1997, 2, 8), date(2027, 2, 7), date(2028, 1, 27)):
+            holidays = self.cal.holidays_set(seollal.year)
+            self.assertNotIn(seollal - timedelta(days=2), holidays)
+            self.assertIn(seollal - timedelta(days=1), holidays)
+            self.assertIn(seollal, holidays)
+            self.assertIn(seollal + timedelta(days=1), holidays)
+
+    def test_buddha_birthday_korean_lunar_calendar(self):
+        # Korean date, date given by the Chinese calendar
+        for korean, chinese in (
+                (date(2001, 5, 1), date(2001, 4, 30)),
+                (date(2012, 5, 28), date(2012, 4, 28)),
+                (date(2023, 5, 27), date(2023, 5, 26))):
+            holidays = self.cal.holidays_set(korean.year)
+            self.assertIn(korean, holidays)
+            self.assertNotIn(chinese, holidays)
+
+    def test_chuseok_korean_lunar_calendar(self):
+        holidays = self.cal.holidays_set(2040)
+        self.assertNotIn(date(2040, 9, 19), holidays)
+        self.assertIn(date(2040, 9, 20), holidays)
+        self.assertIn(date(2040, 9, 21), holidays)
+        self.assertIn(date(2040, 9, 22), holidays)
+
+    def test_after_korean_lunar_data(self):
+        # The Korean lunar data ends in 2050.
+        holidays = self.cal.holidays_set(2051)
+        self.assertIn(date(2051, 2, 11), holidays)  # Seollal
 
 
 class TaiwanTest(GenericCalendarTest):
