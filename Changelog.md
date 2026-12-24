@@ -3,6 +3,7 @@
 ## master (unreleased)
 
 - Coronation of His Majesty King Charles III Bank holiday in 2023 to the UK calendar.
+- Fix the lunar holidays of South Korea: use the Korean lunar calendar instead of the Chinese one (#749).
 
 ## v17.0.0 (2023-01-01)
 
