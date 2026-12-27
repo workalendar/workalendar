@@ -50,6 +50,46 @@ holidays = {
             'Mid-Autumn Festival': [(9, 29)],
             'National Day': [(9, 30)]
         },
+    # State Council notices. Only list dates beyond the defaults below.
+    # https://www.gov.cn/zhengce/zhengceku/202310/content_6911528.htm
+    2024:
+        {
+            'Spring Festival': [(2, 16), (2, 17)],
+            'Ching Ming Festival': [(4, 4), (4, 5), (4, 6)],
+            'Labour Day Holiday': [(5, 1), (5, 2), (5, 3), (5, 4), (5, 5)],
+            'Dragon Boat Festival': [(6, 10)],
+            'Mid-Autumn Festival': [(9, 15), (9, 16), (9, 17)],
+        },
+    # https://www.gov.cn/zhengce/zhengceku/202411/content_6986383.htm
+    2025:
+        {
+            'Spring Festival': [(2, 4)],
+            'Ching Ming Festival': [(4, 4), (4, 5), (4, 6)],
+            'Labour Day Holiday': [(5, 1), (5, 2), (5, 3), (5, 4), (5, 5)],
+            'Dragon Boat Festival': [(5, 31), (6, 1), (6, 2)],
+            'Mid-Autumn Festival': [(10, 6)],
+            'National Day': [(10, 8)],
+        },
+    # https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm
+    2026:
+        {
+            'New year': [(1, 2), (1, 3)],
+            'Spring Festival': [(2, 15), (2, 23)],
+            'Ching Ming Festival': [(4, 4), (4, 5), (4, 6)],
+            'Labour Day Holiday': [(5, 1), (5, 2), (5, 3), (5, 4), (5, 5)],
+            'Dragon Boat Festival': [(6, 19), (6, 20), (6, 21)],
+            'Mid-Autumn Festival': [(9, 25), (9, 26), (9, 27)],
+        },
+    # https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm
+    2027:
+        {
+            'New year': [(1, 2), (1, 3)],
+            'Spring Festival': [(2, 12), (2, 13)],
+            'Ching Ming Festival': [(4, 3), (4, 4), (4, 5)],
+            'Labour Day Holiday': [(5, 1), (5, 2), (5, 3), (5, 4), (5, 5)],
+            'Dragon Boat Festival': [(6, 9)],
+            'Mid-Autumn Festival': [(9, 15)],
+        },
 }
 
 workdays = {
@@ -95,13 +135,40 @@ workdays = {
             'Dragon Boat Festival Shift': [(6, 25)],
             'National Day Shift': [(10, 7), (10, 8)]
         },
+    2024:
+        {
+            'Spring Festival Shift': [(2, 4), (2, 18)],
+            'Ching Ming Festival Shift': [(4, 7)],
+            'Labour Day Holiday Shift': [(4, 28), (5, 11)],
+            'Mid-Autumn Festival Shift': [(9, 14)],
+            'National Day Shift': [(9, 29), (10, 12)],
+        },
+    2025:
+        {
+            'Spring Festival Shift': [(1, 26), (2, 8)],
+            'Labour Day Holiday Shift': [(4, 27)],
+            'National Day Shift': [(9, 28), (10, 11)],
+        },
+    2026:
+        {
+            'New year Shift': [(1, 4)],
+            'Spring Festival Shift': [(2, 14), (2, 28)],
+            'Labour Day Holiday Shift': [(5, 9)],
+            'National Day Shift': [(9, 20), (10, 10)],
+        },
+    2027:
+        {
+            'Spring Festival Shift': [(1, 31), (2, 14)],
+            'Labour Day Holiday Shift': [(5, 8)],
+            'National Day Shift': [(9, 26), (10, 9)],
+        },
 }
 
 
 @iso_register('CN')
 class China(ChineseNewYearCalendar):
     "China"
-    # WARNING: Support 2018-2023 currently, need update every year.
+    # Update holidays and workdays together after each annual notice.
     shift_new_years_day = True
     include_chinese_new_year_eve = True
 
@@ -124,6 +191,13 @@ class China(ChineseNewYearCalendar):
             raise CalendarError(msg)
         return super().get_calendar_holidays(year)
 
+    def get_chinese_new_year(self, year):
+        days = super().get_chinese_new_year(year)
+        if year == 2024:
+            # Leave on New Year's Eve was encouraged, not a public holiday.
+            days = [(d, label) for d, label in days if d != date(2024, 2, 9)]
+        return days
+
     def get_variable_days(self, year):
         days = super().get_variable_days(year)
         # Spring Festival, eve, 1.1, and 1.2 - 1.6 in lunar day
@@ -132,6 +206,9 @@ class China(ChineseNewYearCalendar):
                          "Spring Festival"))
         # National Days, 10.1 - 10.7 in general
         for i in range(1, 8):
+            # Avoid duplicate dates during a combined break (e.g. 2025).
+            if (10, i) in holidays[year].get('Mid-Autumn Festival', ()):
+                continue
             if date(year, 10, i) not in self.extra_working_days:
                 days.append((date(year, 10, i), "National Day"))
 

@@ -1,5 +1,4 @@
-from unittest.mock import patch
-from datetime import date
+from datetime import date, timedelta
 import time
 from . import GenericCalendarTest
 
@@ -134,6 +133,59 @@ class ChinaTest(GenericCalendarTest):
         self.assertNotIn(date(2023, 10, 7), holidays)   # National Day Shift
         self.assertNotIn(date(2023, 10, 8), holidays)   # National Day Shift
 
+    def check_schedule(self, year, breaks, shifts):
+        # Each break is the announced start month, day and length in days.
+        expected = {
+            date(year, month, day) + timedelta(days=offset)
+            for month, day, length in breaks
+            for offset in range(length)
+        }
+        self.assertEqual(self.cal.holidays_set(year), expected)
+        self.assertEqual(len(self.cal.holidays(year)), len(expected))
+        working_weekends = {date(year, month, day) for month, day in shifts}
+        day = date(year, 1, 1)
+        while day.year == year:
+            working = day in working_weekends or (
+                day.weekday() < 5 and day not in expected
+            )
+            self.assertEqual(self.cal.is_working_day(day), working, day)
+            day += timedelta(days=1)
+
+    def test_year_2024(self):
+        self.check_schedule(
+            2024,
+            [(1, 1, 1), (2, 10, 8), (4, 4, 3), (5, 1, 5),
+             (6, 10, 1), (9, 15, 3), (10, 1, 7)],
+            [(2, 4), (2, 18), (4, 7), (4, 28), (5, 11),
+             (9, 14), (9, 29), (10, 12)],
+        )
+
+    def test_year_2025(self):
+        self.check_schedule(
+            2025,
+            [(1, 1, 1), (1, 28, 8), (4, 4, 3), (5, 1, 5),
+             (5, 31, 3), (10, 1, 8)],
+            [(1, 26), (2, 8), (4, 27), (9, 28), (10, 11)],
+        )
+        self.assertEqual(self.cal.get_holiday_label(date(2025, 10, 6)),
+                         'Mid-Autumn Festival')
+
+    def test_year_2026(self):
+        self.check_schedule(
+            2026,
+            [(1, 1, 3), (2, 15, 9), (4, 4, 3), (5, 1, 5),
+             (6, 19, 3), (9, 25, 3), (10, 1, 7)],
+            [(1, 4), (2, 14), (2, 28), (5, 9), (9, 20), (10, 10)],
+        )
+
+    def test_year_2027(self):
+        self.check_schedule(
+            2027,
+            [(1, 1, 3), (2, 5, 9), (4, 3, 3), (5, 1, 5),
+             (6, 9, 1), (9, 15, 1), (10, 1, 7)],
+            [(1, 31), (2, 14), (5, 8), (9, 26), (10, 9)],
+        )
+
     def test_missing_holiday_year(self):
         save_2018 = china_holidays[2018]
         del china_holidays[2018]
@@ -142,12 +194,11 @@ class ChinaTest(GenericCalendarTest):
         china_holidays[2018] = save_2018
 
     def test_warning(self):
-        year = date.today().year
-        with patch('warnings.warn') as patched:
-            self.cal.get_calendar_holidays(year)
-        patched.assert_called_with(
-            'Support years 2018-2023 currently, need update every year.'
-        )
+        with self.assertWarnsRegex(
+            UserWarning,
+            r'^Support years 2018-2027 currently, need update every year\.$',
+        ):
+            self.cal.get_calendar_holidays(2027)
 
     def test_is_working_day(self):
         # It's a SAT, but it's a working day this year
