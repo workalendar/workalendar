@@ -2,6 +2,7 @@
 
 ## master (unreleased)
 
+- Update China's public holidays and working weekends for 2024-2027 (#772, #775, #786).
 - Coronation of His Majesty King Charles III Bank holiday in 2023 to the UK calendar.
 
 ## v17.0.0 (2023-01-01)
