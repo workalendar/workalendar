@@ -36,6 +36,10 @@ class Ireland(WesternCalendar):
                 self.find_following_working_day(st_patrick),
                 "Saint Patrick substitute"))
 
+        # S.I. No. 50/2022, regulation 3
+        if year == 2022:
+            days.append((date(year, 3, 18), "COVID-19 Commemoration"))
+
         # May Day
         if year >= 1994:
             days.append((

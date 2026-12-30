@@ -920,6 +920,12 @@ class IcelandTest(GenericCalendarTest):
 class IrelandTest(GenericCalendarTest):
     cal_class = Ireland
 
+    def test_extra_public_holiday_2022(self):
+        self.assertIn(date(2022, 3, 17), self.cal.holidays_set(2022))
+        self.assertIn(date(2022, 3, 18), self.cal.holidays_set(2022))
+        for year in (2021, 2023):
+            self.assertNotIn(date(year, 3, 18), self.cal.holidays_set(year))
+
     def test_year_2013(self):
         holidays = self.cal.holidays_set(2013)
         self.assertIn(date(2013, 1, 1), holidays)    # Tue New Year's Day
