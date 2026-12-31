@@ -2,6 +2,7 @@
 
 ## master (unreleased)
 
+- Add Saint Francis of Assisi Day to Italy from 2026 (#800).
 - Coronation of His Majesty King Charles III Bank holiday in 2023 to the UK calendar.
 
 ## v17.0.0 (2023-01-01)
