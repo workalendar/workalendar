@@ -980,6 +980,14 @@ class IrelandTest(GenericCalendarTest):
 class ItalyTest(GenericCalendarTest):
     cal_class = Italy
 
+    def test_saint_francis_of_assisi(self):
+        self.assertFalse(self.cal.is_holiday(date(2025, 10, 4)))
+        self.assertTrue(self.cal.is_holiday(date(2026, 10, 4)))
+        self.assertEqual(
+            self.cal.add_working_days(date(2027, 10, 1), 1),
+            date(2027, 10, 5),
+        )
+
     def test_year_2013(self):
         holidays = self.cal.holidays_set(2013)
         self.assertIn(date(2013, 1, 1), holidays)  # new years day
